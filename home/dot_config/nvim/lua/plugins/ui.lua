@@ -491,22 +491,38 @@ return {
         end
       end
 
+      local function get_hl_fg_hex(name, fallback)
+        local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+        if hl and hl.fg then
+          return string.format("#%06x", hl.fg)
+        end
+        return fallback
+      end
+
       local function start_celestial_pulse(t, is_max)
         stop_pulse()
         if not pulse_timer then
           return
         end
+        local base_kw = (t.syntax and t.syntax.keyword) or get_hl_fg_hex("Keyword", t.fg)
+        local base_fn = (t.syntax and t.syntax.func) or get_hl_fg_hex("Function", "#89b4fa")
+        local base_str = (t.syntax and t.syntax.str) or get_hl_fg_hex("String", "#a6e3a1")
+        local base_ty = (t.syntax and t.syntax.type) or get_hl_fg_hex("Type", "#f9e2af")
+        local base_id = get_hl_fg_hex("Identifier", "#cdd6f4")
+
         local phase = 0
         pulse_timer:start(
           250,
-          70,
+          75,
           vim.schedule_wrap(function()
             if last_level <= 0 then
               stop_pulse()
               return
             end
-            phase = phase + 0.20
+            phase = phase + 0.16
             local alpha = (math.sin(phase) + 1) * 0.5
+            local alpha2 = (math.sin(phase + 1.5) + 1) * 0.5
+            local alpha3 = (math.sin(phase + 3.0) + 1) * 0.5
 
             -- ✨ Brilho radiante contínuo na janelinha do Combo sincronizado com o tema atual
             local combo_fg = is_max and lerp_hex("#fff3b0", "#00f5ff", alpha)
@@ -517,6 +533,22 @@ return {
             end
 
             if not is_max then
+              -- ✨ Shimmer sutil e contínuo nas palavras do código (muda conforme o tema do nível)
+              local kw = lerp_hex(base_kw, lerp_hex(t.fg, "#ffffff", 0.35), alpha * 0.28)
+              local fn = lerp_hex(base_fn, lerp_hex(t.fg, "#ffffff", 0.40), alpha2 * 0.25)
+              local st = lerp_hex(base_str, "#ffffff", alpha3 * 0.18)
+              local ty = lerp_hex(base_ty, t.fg, alpha * 0.24)
+              local id = lerp_hex(base_id, "#ffffff", alpha2 * 0.14)
+              vim.api.nvim_set_hl(0, "Keyword", { fg = kw, bold = true })
+              vim.api.nvim_set_hl(0, "@keyword", { fg = kw, bold = true })
+              vim.api.nvim_set_hl(0, "Function", { fg = fn, bold = true })
+              vim.api.nvim_set_hl(0, "@function", { fg = fn, bold = true })
+              vim.api.nvim_set_hl(0, "String", { fg = st })
+              vim.api.nvim_set_hl(0, "@string", { fg = st })
+              vim.api.nvim_set_hl(0, "Type", { fg = ty })
+              vim.api.nvim_set_hl(0, "@type", { fg = ty })
+              vim.api.nvim_set_hl(0, "Identifier", { fg = id })
+              vim.api.nvim_set_hl(0, "@variable", { fg = id })
               return
             end
 
