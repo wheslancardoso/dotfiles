@@ -321,11 +321,11 @@ return {
         shake = true,
         exclamations = {
           "⚡ OVERDRIVE!",
-          "🔥 HELLFIRE!",
+          "🔥 BLAZING!",
           "🚀 HYPERDRIVE!",
           "💎 UNSTOPPABLE!",
           "✨ ASCENDED!",
-          "👑 GODLIKE!",
+          "👑 LEGENDARY!",
           "🌟 CELESTIAL!",
         },
         exclamation_interval = 10,
@@ -404,7 +404,7 @@ return {
               bg = "#3d1208",
               editor_bg = "#290b05",
               flash_bg = "#611909",
-              label = "🌋 LEVEL 4: INFERNO (80+)",
+              label = "☄️ LEVEL 4: SUPERNOVA (80+)",
               syntax = { keyword = "#ff5500", func = "#ffaa00", str = "#ffd700", type = "#ff7744" },
             },
             [5] = {
@@ -413,7 +413,7 @@ return {
               bg = "#420820",
               editor_bg = "#260513",
               flash_bg = "#660a30",
-              label = "💀 LEVEL 5: GODLIKE (120+)",
+              label = "👑 LEVEL 5: SOLAR MAX (120+)",
               syntax = { keyword = "#ff0055", func = "#ff5588", str = "#ffcc00", type = "#ff33aa" },
             },
           },
@@ -610,109 +610,13 @@ return {
       local pm_fire_wall = require("power-mode.fire_wall")
       local guitar_hero = require("config.guitar_hero")
       local fire_wall_hd = require("config.fire_wall_hd")
+      local equalizer_hd = require("config.equalizer_hd")
       local current_fx_heaven = nil
       local shock_ns = vim.api.nvim_create_namespace("PowerModeShockwave")
       vim.g.power_wall_mode = vim.g.power_wall_mode or "firewall"
 
-      -- 🎵 Equalizer de Frequência Musical (1 linha rente à statusline)
-      local eq_win, eq_buf, eq_timer = nil, nil, vim.uv.new_timer()
-      local eq_bars = {}
-      local eq_chars = { " ", "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█" }
       local eq_fg = "#ff4000"
       local eq_bg = "#1e1e2e"
-
-      local function close_eq()
-        if eq_timer then
-          eq_timer:stop()
-        end
-        if eq_win and vim.api.nvim_win_is_valid(eq_win) then
-          pcall(vim.api.nvim_win_close, eq_win, true)
-        end
-        eq_win = nil
-      end
-
-      local function render_eq()
-        if vim.g.power_wall_mode ~= "equalizer" then
-          close_eq()
-          return
-        end
-        local cols = vim.o.columns
-        if #eq_bars ~= cols then
-          eq_bars = {}
-          for i = 1, cols do
-            eq_bars[i] = 0
-          end
-        end
-
-        local active = false
-        local chars = {}
-        for i = 1, cols do
-          local v = eq_bars[i]
-          if v > 0.05 then
-            active = true
-            local idx = math.min(#eq_chars, math.max(1, math.floor(v * (#eq_chars - 1)) + 1))
-            chars[i] = eq_chars[idx]
-            eq_bars[i] = v * 0.85
-          else
-            eq_bars[i] = 0
-            chars[i] = " "
-          end
-        end
-
-        if not active then
-          close_eq()
-          return
-        end
-
-        if not eq_buf or not vim.api.nvim_buf_is_valid(eq_buf) then
-          eq_buf = vim.api.nvim_create_buf(false, true)
-        end
-        vim.api.nvim_buf_set_lines(eq_buf, 0, -1, false, { table.concat(chars) })
-        vim.api.nvim_set_hl(0, "PowerModeEq", { fg = eq_fg, bg = eq_bg })
-
-        if not eq_win or not vim.api.nvim_win_is_valid(eq_win) then
-          eq_win = vim.api.nvim_open_win(eq_buf, false, {
-            relative = "editor",
-            row = math.max(0, vim.o.lines - 3),
-            col = 0,
-            width = cols,
-            height = 1,
-            style = "minimal",
-            focusable = false,
-            zindex = 40,
-          })
-          pcall(vim.api.nvim_win_set_option, eq_win, "winhighlight", "Normal:PowerModeEq")
-          pcall(vim.api.nvim_win_set_option, eq_win, "winblend", 15)
-        end
-      end
-
-      local function pulse_eq(lvl)
-        if vim.g.power_wall_mode ~= "equalizer" then
-          return
-        end
-        local cols = vim.o.columns
-        if #eq_bars ~= cols then
-          for i = 1, cols do
-            eq_bars[i] = 0
-          end
-        end
-        local center = math.random(1, cols)
-        local spread = 4 + math.min(lvl, 10)
-        for off = -spread, spread do
-          local idx = center + off
-          if idx >= 1 and idx <= cols then
-            local falloff = 1 - (math.abs(off) / (spread + 1))
-            local energy = falloff * (0.6 + math.random() * 0.4)
-            if energy > eq_bars[idx] then
-              eq_bars[idx] = energy
-            end
-          end
-        end
-        if eq_timer then
-          eq_timer:stop()
-          eq_timer:start(0, 70, vim.schedule_wrap(render_eq))
-        end
-      end
 
       local function sync_kitty(fg, bg)
         if not vim.env.KITTY_WINDOW_ID or vim.fn.executable("kitty") ~= 1 then
@@ -839,7 +743,7 @@ return {
 
         if level <= 0 then
           stop_pulse()
-          close_eq()
+          equalizer_hd.cool_down()
           fire_wall_hd.cool_down()
           guitar_hero.close()
           eq_fg = "#ff4000"
@@ -847,6 +751,7 @@ return {
           vim.g.power_ascended = false
           sync_kitty(nil, nil)
           local is_heaven_preset = (vim.g.power_preset == "heaven")
+          equalizer_hd.set_theme(is_heaven_preset, eq_bg, eq_fg, 0)
           fire_wall_hd.set_theme(is_heaven_preset, eq_bg, eq_fg, 0)
           guitar_hero.set_theme(is_heaven_preset, eq_bg, eq_fg, 0, 0)
           animate_transition(from_bg, from_bg, "#1e1e2e", "#cdd6f4", "#313244", function()
@@ -874,6 +779,7 @@ return {
         pcall(vim.cmd.colorscheme, t.scheme)
         eq_fg = t.fg
         eq_bg = t.editor_bg
+        equalizer_hd.set_theme(is_heaven_now, t.editor_bg, t.fg, level)
         fire_wall_hd.set_theme(is_heaven_now, t.editor_bg, t.fg, level)
         guitar_hero.set_theme(is_heaven_now, t.editor_bg, t.fg, level, streak)
         if t.syntax then
@@ -915,6 +821,7 @@ return {
         vim.g.power_preset = name
         local is_heaven_now = (name == "heaven") or (name == "fire" and last_level >= 6)
         apply_fx_mode(is_heaven_now)
+        equalizer_hd.set_theme(is_heaven_now, eq_bg, eq_fg, last_level)
         fire_wall_hd.set_theme(is_heaven_now, eq_bg, eq_fg, last_level)
         guitar_hero.set_theme(is_heaven_now, eq_bg, eq_fg, last_level, streak)
         if last_level > 0 then
@@ -959,7 +866,7 @@ return {
         vim.g.power_wall_mode = mode
         local is_heaven = (vim.g.power_preset == "heaven") or (vim.g.power_ascended == true)
         if mode == "firewall" then
-          close_eq()
+          equalizer_hd.close()
           guitar_hero.close()
           pm_config.get().fire_wall.enabled = false
           pcall(pm_fire_wall.clear)
@@ -970,11 +877,11 @@ return {
           guitar_hero.close()
           pm_config.get().fire_wall.enabled = false
           pcall(pm_fire_wall.clear)
-          pulse_eq(4)
-          vim.notify("🎵 Rodapé: EQUALIZER", vim.log.levels.INFO, { title = "Power Mode" })
+          equalizer_hd.pulse(math.max(last_level, 3), streak, is_heaven, eq_bg, eq_fg)
+          vim.notify("🎵 Rodapé: EQUALIZER HD", vim.log.levels.INFO, { title = "Power Mode" })
         elseif mode == "guitarhero" then
           fire_wall_hd.close()
-          close_eq()
+          equalizer_hd.close()
           pm_config.get().fire_wall.enabled = false
           pcall(pm_fire_wall.clear)
           guitar_hero.hit("q", is_heaven, eq_bg, eq_fg, last_level, streak)
@@ -982,7 +889,7 @@ return {
           vim.notify("🎸 Rodapé: GUITAR HERO", vim.log.levels.INFO, { title = "Power Mode" })
         else
           fire_wall_hd.close()
-          close_eq()
+          equalizer_hd.close()
           guitar_hero.close()
           pm_config.get().fire_wall.enabled = false
           pcall(pm_fire_wall.clear)
@@ -1038,8 +945,9 @@ return {
           local lvl = streak_to_level(streak)
           vim.schedule(function()
             local is_heaven = (vim.g.power_preset == "heaven") or (vim.g.power_ascended == true)
-            pulse_eq(lvl)
-            if vim.g.power_wall_mode == "firewall" then
+            if vim.g.power_wall_mode == "equalizer" then
+              equalizer_hd.pulse(lvl, streak, is_heaven, eq_bg, eq_fg)
+            elseif vim.g.power_wall_mode == "firewall" then
               fire_wall_hd.ignite(lvl, streak, is_heaven, eq_bg, eq_fg)
             elseif vim.g.power_wall_mode == "guitarhero" then
               guitar_hero.hit(char, is_heaven, eq_bg, eq_fg, lvl, streak)
