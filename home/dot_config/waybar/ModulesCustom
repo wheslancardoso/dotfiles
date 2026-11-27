@@ -135,7 +135,14 @@
 // This is a custom cava visualizer
 "custom/cava_mviz": {
 	"exec": "$HOME/.config/hypr/scripts/WaybarCava.sh",
-	"format": "{}"
+	"return-type": "json",
+	"format": "{}",
+	"on-click": "$HOME/.config/hypr/scripts/MediaControl.sh --play-pause",
+	"on-click-right": "$HOME/.config/hypr/scripts/MediaControl.sh --next",
+	"on-click-middle": "$HOME/.config/hypr/scripts/MediaControl.sh --prev",
+	"on-scroll-up": "$HOME/.config/hypr/scripts/Volume.sh --inc",
+	"on-scroll-down": "$HOME/.config/hypr/scripts/Volume.sh --dec",
+	"tooltip": true
 },
 
 "custom/playerctl": {

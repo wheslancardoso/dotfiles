@@ -1,7 +1,7 @@
 # ==============================================================================
 # 🚀 YAZI POWER-USER KEYMAP — Zero Fricção, Máxima Velocidade & Produtividade
 # ==============================================================================
-# Baseado na arquitetura upstream do Yazi.
+# Baseado na arquitetura upstream do Yazi 26.9.1.
 # Configuração limpa com prepend_keymap para sobrepor e desbloquear atalhos.
 # ==============================================================================
 
@@ -16,38 +16,56 @@ prepend_keymap = [
 	{ on = [ "c", "c" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-archive.sh compress-custom %s" --block', desc = "Comprimir com Nome Personalizado" },
 
 	# --------------------------------------------------------------------------
-	# 📂 EXTRAÇÃO INTELIGENTE (Prefixo: 'e' de Extract ou 'X' de 1-toque)
+	# 📂 EXTRAÇÃO INTELIGENTE & LIXEIRA (Prefixo: 'e' de Extract/Empty ou 'X' de 1-toque)
 	# --------------------------------------------------------------------------
 	{ on = [ "e", "s" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-archive.sh extract-sub %s" --block', desc = "Extrair para Subpasta Limpa" },
 	{ on = [ "e", "x" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-archive.sh extract-here %s" --block', desc = "Extrair Aqui" },
 	{ on = "X",          run = 'shell "bash $HOME/dotfiles/scripts/yazi-archive.sh extract-sub %s" --block', desc = "Extrair para Subpasta (1 Toque)" },
+	{ on = [ "e", "t" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh trash-empty" --block', desc = "Esvaziar Lixeira com Confirmação" },
 
 	# --------------------------------------------------------------------------
-	# 📋 COPIAR CAMINHOS / METADADOS (Desbloqueado e intuitivo)
+	# 📋 COPIAR CAMINHOS / METADADOS / HASHES / OCR (Prefixo: 'c')
 	# --------------------------------------------------------------------------
 	{ on = [ "c", "p" ], run = "copy path", desc = "Copiar Caminho Absoluto" },
 	{ on = [ "c", "f" ], run = "copy filename", desc = "Copiar Nome do Arquivo" },
 	{ on = [ "c", "d" ], run = "copy dirpath", desc = "Copiar Caminho da Pasta" },
+	{ on = [ "c", "s" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh sha256 %s" --block', desc = "Calcular SHA-256 (Copia Hash)" },
+	{ on = [ "c", "5" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh md5 %s" --block', desc = "Calcular MD5 (Copia Hash)" },
+	{ on = [ "c", "o" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh ocr %s" --block', desc = "OCR Forense (Tesseract -> Clipboard)" },
 
 	# --------------------------------------------------------------------------
 	# 🚀 RSYNC TURBO (Transferência Segura de HDs Externos / USB)
 	# --------------------------------------------------------------------------
-	{ on = "R", run = 'shell "bash $HOME/dotfiles/scripts/yazi-rsync.sh %s" --block', desc = "Rsync Turbo (Transferência Segura com Barra de Progresso)" },
+	{ on = [ "M", "r" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-rsync.sh %s" --block', desc = "Rsync Turbo (Transferência Segura com Barra de Progresso)" },
+	{ on = "<A-r>",      run = 'shell "bash $HOME/dotfiles/scripts/yazi-rsync.sh %s" --block', desc = "Rsync Turbo (Transferência Segura com Barra de Progresso)" },
 
 	# --------------------------------------------------------------------------
-	# 🖱️ DRAG & DROP (Arrastar e Soltar para Navegador / Discord / Drive)
+	# 🖱️ DRAG & DROP & ABRIR COM (GUI Explorer Superpowers)
 	# --------------------------------------------------------------------------
-	{ on = "<C-y>", run = 'shell "ripdrag -x -i -T %s" --confirm', desc = "Arrastar arquivos para Apps/Browser (Drag & Drop)" },
+	{ on = "<C-y>",     run = 'shell "ripdrag -x -i -T %s" --confirm', desc = "Arrastar arquivos para Apps/Browser (Drag & Drop)" },
+	{ on = "O",         run = "open --interactive", desc = "Abrir Com... Menu Interativo de Aplicativos" },
+	{ on = "<S-Enter>", run = "open --interactive", desc = "Abrir Com... Menu Interativo de Aplicativos" },
 
 	# --------------------------------------------------------------------------
-	# 🔍 BUSCA FUZZY, NAVEGAÇÃO & PLUGINS DE ELITE
+	# 🔍 BUSCA FUZZY, FILTRO INSTANTÂNEO, ABAS & PLUGINS DE ELITE
 	# --------------------------------------------------------------------------
+	{ on = "f",          run = "filter --smart", desc = "Filtro Instantâneo na Pasta Atual (Smart Filter)" },
 	{ on = "z",          run = "plugin zoxide", desc = "Pulo Rápido Inteligente (Zoxide)" },
 	{ on = "Z",          run = 'shell "bash $HOME/dotfiles/scripts/yazi-fzf.sh" --block', desc = "Busca Recursiva FZF Turbo (Toggle Ocultos Ctrl+H + Previews)" },
+	{ on = "<C-f>",      run = 'shell "bash $HOME/dotfiles/scripts/yazi-fzf.sh content" --block', desc = "Buscar Texto Dentro dos Arquivos (Ripgrep + FZF)" },
 	{ on = "<C-d>",      run = "plugin diff", desc = "Comparar Diferenças (Diff com Arquivo Selecionado)" },
 	{ on = [ "c", "m" ], run = "plugin chmod", desc = "Alterar Permissões (Chmod Interativo)" },
 	{ on = [ "M", "m" ], run = "plugin mount", desc = "Gerenciador de Discos / Montagem / Ejeção (Mount Manager)" },
 	{ on = "l",          run = "plugin smart-enter", desc = "Entrada Inteligente (Pastas, Arquivos, Zips)" },
+
+	# --------------------------------------------------------------------------
+	# 🗂️ CONTROLE DE ABAS & NAVEGAÇÃO ESTILO EXPLORER (Tabs & History)
+	# --------------------------------------------------------------------------
+	{ on = "<C-t>",       run = "tab_create --current", desc = "Nova Aba na Pasta Atual (Ctrl+T)" },
+	{ on = "<C-w>",       run = "close", desc = "Fechar Aba Atual (Ctrl+W)" },
+	{ on = "<A-Left>",    run = "back", desc = "Voltar no Histórico de Pastas (Alt+Seta)" },
+	{ on = "<A-Right>",   run = "forward", desc = "Avançar no Histórico de Pastas (Alt+Seta)" },
+	{ on = "<Backspace>", run = "leave", desc = "Subir para Pasta Pai (Backspace)" },
 
 	# --------------------------------------------------------------------------
 	# 🚀 NAVEGAÇÃO RÁPIDA CIRÚRGICA (GOTO JUMPS — Mapeamento Real /mnt/dados & $HOME)
@@ -75,7 +93,9 @@ prepend_keymap = [
 	{ on = [ "g", "G" ], run = "cd ~/gdrive", desc = "Ir para Google Drive Virtual (5 TB)" },
 	{ on = [ "g", "u" ], run = "cd /run/media", desc = "Ir para Pen-drives / USB (/run/media)" },
 	{ on = [ "g", "t" ], run = "cd /tmp", desc = "Ir para /tmp" },
+	{ on = [ "g", "T" ], run = "cd ~/.local/share/Trash/files", desc = "Abrir Pasta da Lixeira (Trash)" },
 	{ on = [ "g", "/" ], run = "cd /", desc = "Ir para Raiz do Sistema (/)" },
+	{ on = [ "g", "r" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-fzf.sh content" --block', desc = "Buscar Texto Dentro dos Arquivos (Ripgrep)" },
 
 	# --------------------------------------------------------------------------
 	# 📌 BOOKMARKS DINÂMICOS & FAVORITOS PERSISTENTES (Prefixo: 'b' ou '\'')
@@ -88,31 +108,53 @@ prepend_keymap = [
 	# --------------------------------------------------------------------------
 	# 📅 LINEMODES & EXIBIÇÃO DE METADADOS (Prefixo: 'm' de Mode)
 	# --------------------------------------------------------------------------
+	{ on = [ "m", "b" ], run = "linemode size_and_mtime", desc = "Exibir Tamanho + Data de Modificação (Padrão)" },
 	{ on = [ "m", "t" ], run = "linemode mtime", desc = "Exibir Data de Modificação (mtime)" },
-	{ on = [ "m", "s" ], run = "linemode size", desc = "Exibir Tamanho dos Arquivos (Padrão)" },
+	{ on = [ "m", "c" ], run = "linemode btime", desc = "Exibir Data de Criação (btime)" },
+	{ on = [ "m", "s" ], run = "linemode size", desc = "Exibir Tamanho dos Arquivos" },
 	{ on = [ "m", "p" ], run = "linemode permissions", desc = "Exibir Permissões Unix (rwxr-xr-x)" },
-	{ on = [ "m", "o" ], run = "linemode owner", desc = "Exibir Proprietário e Grupo" },
-	{ on = [ "m", "n" ], run = "linemode none", desc = "Ocultar Metadados (Modo Limpo)" },
+	{ on = [ "m", "o" ], run = "linemode owner", desc = "Exibir Proprietário:Grupo" },
+	{ on = [ "m", "n" ], run = "linemode none", desc = "Modo Limpo (Ocultar Metadados)" },
 
 	# --------------------------------------------------------------------------
-	# 🔄 ORDENAÇÃO DINÂMICA MNEMÔNICA (Prefixo: 'o' de Order / Sort)
+	# 🔄 ORDENAÇÃO DINÂMICA MNEMÔNICA (Prefixos: 'o' de Order e ',' padrão Yazi)
 	# --------------------------------------------------------------------------
-	{ on = [ "o", "m" ], run = "sort modified --dir-first", desc = "Ordenar por Data de Modificação (Antigos Primeiro)" },
-	{ on = [ "o", "M" ], run = "sort modified --reverse --dir-first", desc = "Ordenar por Data de Modificação (Recentes Primeiro)" },
-	{ on = [ "o", "s" ], run = "sort size --reverse --dir-first", desc = "Ordenar por Tamanho (Maiores Primeiro)" },
-	{ on = [ "o", "S" ], run = "sort size --dir-first", desc = "Ordenar por Tamanho (Menores Primeiro)" },
-	{ on = [ "o", "n" ], run = "sort alphabetical --dir-first", desc = "Ordenar por Nome (A-Z)" },
-	{ on = [ "o", "a" ], run = "sort alphabetical --dir-first", desc = "Ordenar por Nome (A-Z)" },
-	{ on = [ "o", "e" ], run = "sort extension --dir-first", desc = "Ordenar por Extensão / Tipo" },
-	{ on = [ "o", "c" ], run = "sort created --reverse --dir-first", desc = "Ordenar por Data de Criação" },
-	{ on = [ "o", "r" ], run = "sort --reverse=toggle", desc = "Inverter Ordem (Crescente / Decrescente)" },
-	{ on = [ "o", "d" ], run = "sort --dir-first=toggle", desc = "Alternar Pastas no Topo" },
+	{ on = [ "o", "m" ], run = [ "sort mtime --reverse=yes --dir-first=yes", "linemode size_and_mtime" ], desc = "Ordenar por Data de Modificação (Mais Recentes Primeiro)" },
+	{ on = [ ",", "m" ], run = [ "sort mtime --reverse=yes --dir-first=yes", "linemode size_and_mtime" ], desc = "Ordenar por Data de Modificação (Mais Recentes Primeiro)" },
+	{ on = [ "o", "M" ], run = [ "sort mtime --reverse=no --dir-first=yes", "linemode size_and_mtime" ], desc = "Ordenar por Data de Modificação (Mais Antigos Primeiro)" },
+	{ on = [ ",", "M" ], run = [ "sort mtime --reverse=no --dir-first=yes", "linemode size_and_mtime" ], desc = "Ordenar por Data de Modificação (Mais Antigos Primeiro)" },
+	{ on = [ "o", "s" ], run = [ "sort size --reverse=yes --dir-first=yes", "linemode size_and_mtime" ], desc = "Ordenar por Tamanho (Maiores Primeiro)" },
+	{ on = [ ",", "s" ], run = [ "sort size --reverse=yes --dir-first=yes", "linemode size_and_mtime" ], desc = "Ordenar por Tamanho (Maiores Primeiro)" },
+	{ on = [ "o", "S" ], run = [ "sort size --reverse=no --dir-first=yes", "linemode size_and_mtime" ], desc = "Ordenar por Tamanho (Menores Primeiro)" },
+	{ on = [ ",", "S" ], run = [ "sort size --reverse=no --dir-first=yes", "linemode size_and_mtime" ], desc = "Ordenar por Tamanho (Menores Primeiro)" },
+	{ on = [ "o", "n" ], run = "sort natural --reverse=no --dir-first=yes", desc = "Ordem Natural A-Z (1, 2, 10)" },
+	{ on = [ ",", "n" ], run = "sort natural --reverse=no --dir-first=yes", desc = "Ordem Natural A-Z (1, 2, 10)" },
+	{ on = [ "o", "N" ], run = "sort natural --reverse=yes --dir-first=yes", desc = "Ordem Natural Z-A" },
+	{ on = [ ",", "N" ], run = "sort natural --reverse=yes --dir-first=yes", desc = "Ordem Natural Z-A" },
+	{ on = [ "o", "a" ], run = "sort alphabetical --reverse=no --dir-first=yes", desc = "Ordem Alfabética Estrita A-Z" },
+	{ on = [ ",", "a" ], run = "sort alphabetical --reverse=no --dir-first=yes", desc = "Ordem Alfabética Estrita A-Z" },
+	{ on = [ "o", "A" ], run = "sort alphabetical --reverse=yes --dir-first=yes", desc = "Ordem Alfabética Estrita Z-A" },
+	{ on = [ ",", "A" ], run = "sort alphabetical --reverse=yes --dir-first=yes", desc = "Ordem Alfabética Estrita Z-A" },
+	{ on = [ "o", "e" ], run = "sort extension --reverse=no --dir-first=yes", desc = "Ordenar por Extensão / Tipo A-Z" },
+	{ on = [ ",", "e" ], run = "sort extension --reverse=no --dir-first=yes", desc = "Ordenar por Extensão / Tipo A-Z" },
+	{ on = [ "o", "E" ], run = "sort extension --reverse=yes --dir-first=yes", desc = "Ordenar por Extensão / Tipo Z-A" },
+	{ on = [ ",", "E" ], run = "sort extension --reverse=yes --dir-first=yes", desc = "Ordenar por Extensão / Tipo Z-A" },
+	{ on = [ "o", "c" ], run = [ "sort btime --reverse=yes --dir-first=yes", "linemode btime" ], desc = "Ordenar por Data de Criação (Recentes Primeiro)" },
+	{ on = [ ",", "b" ], run = [ "sort btime --reverse=yes --dir-first=yes", "linemode btime" ], desc = "Ordenar por Data de Criação (Recentes Primeiro)" },
+	{ on = [ "o", "C" ], run = [ "sort btime --reverse=no --dir-first=yes", "linemode btime" ], desc = "Ordenar por Data de Criação (Antigos Primeiro)" },
+	{ on = [ ",", "B" ], run = [ "sort btime --reverse=no --dir-first=yes", "linemode btime" ], desc = "Ordenar por Data de Criação (Antigos Primeiro)" },
+	{ on = [ "o", "r" ], run = "sort --reverse", desc = "Inverter Ordem Atual (Crescente / Decrescente)" },
+	{ on = [ ",", "r" ], run = "sort --reverse", desc = "Inverter Ordem Atual (Crescente / Decrescente)" },
+	{ on = [ "o", "d" ], run = "sort --dir-first", desc = "Alternar Pastas no Topo" },
+	{ on = [ ",", "d" ], run = "sort --dir-first", desc = "Alternar Pastas no Topo" },
+	{ on = [ "o", "o" ], run = "open --interactive", desc = "Abrir Com... Escolher Aplicativo" },
 
 	# --------------------------------------------------------------------------
 	# ⚡ INTEGRAÇÃO COM ORGANIZADOR MASTER & FERRAMENTAS DO SISTEMA
 	# --------------------------------------------------------------------------
 	{ on = [ "M", "o" ], run = 'shell "organizar --all" --block', desc = "Organizar Downloads / Inbox Agora" },
 	{ on = [ "M", "d" ], run = 'shell "organizar --doctor" --block', desc = "Diagnóstico do Sistema (Doctor)" },
+	{ on = [ "M", "c" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh dev-clean \"$PWD\"" --block', desc = "Higienizar Lixo de Dev (node_modules, target, .venv)" },
 	{ on = [ "M", "u" ], run = 'shell "bash $HOME/dotfiles/scripts/fix-pendrive.sh" --block', desc = "Destravar / Reparar Pen-drive (NTFS/FAT/exFAT)" },
 	{ on = [ "M", "V" ], run = 'shell "criar-boot" --block', desc = "Cockpit Ventoy (Criar Boot / Gerenciar ISOs)" },
 	{ on = [ "M", "B" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-ventoy.sh %s" --block', desc = "Enviar ISOs selecionadas para o Ventoy Multiboot" },
@@ -124,19 +166,21 @@ prepend_keymap = [
 	{ on = [ "M", "t" ], run = 'shell "$TERMINAL &" --confirm', desc = "Abrir Terminal nesta Pasta" },
 
 	# --------------------------------------------------------------------------
-	# 🏛️ AÇÕES DE ELITE (OCR, AirDrop Web, Hashes, Clipboard & Mídia)
+	# 🏛️ AÇÕES DE ELITE (OCR, AirDrop Web, Clipboard & Conversão de Mídia)
 	# --------------------------------------------------------------------------
-	{ on = "O",          run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh ocr %s" --block', desc = "OCR Forense (Tesseract -> Clipboard)" },
+	{ on = [ "M", "O" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh ocr %s" --block', desc = "OCR Forense (Tesseract -> Clipboard)" },
 	{ on = [ "M", "w" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh qr-share \"$PWD\"" --block', desc = "AirDrop Web Local + QR Code" },
-	{ on = [ "c", "s" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh sha256 %s" --block', desc = "Calcular SHA-256 (Copia Hash)" },
 	{ on = [ "y", "c" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh copy-content %s" --confirm', desc = "Copiar Conteúdo de Texto pro Clipboard" },
 	{ on = [ "y", "i" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh copy-image %s" --confirm', desc = "Copiar Imagem Bitmap pro Clipboard" },
+	{ on = [ "y", "b" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh copy-base64 %s" --confirm', desc = "Copiar Arquivo como Base64 pro Clipboard" },
 	{ on = [ "d", "u" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh disk-usage \"$PWD\"" --block', desc = "Raio-X de Uso de Disco (GDU)" },
 	{ on = [ "u", "t" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh trash-restore" --block', desc = "Restaurar da Lixeira (trash-restore)" },
 	{ on = [ "M", "M", "w" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh media-webp %s" --confirm', desc = "Converter Imagem para WebP" },
+	{ on = [ "M", "M", "p" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh media-png %s" --confirm', desc = "Converter Imagem para PNG" },
+	{ on = [ "M", "M", "j" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh media-jpg %s" --confirm', desc = "Converter Imagem para JPG" },
 	{ on = [ "M", "M", "a" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh media-mp3 %s" --confirm', desc = "Extrair Áudio para MP3" },
 	{ on = [ "M", "M", "g" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh media-gif %s" --confirm', desc = "Gerar GIF Otimizado" },
-
+	{ on = [ "M", "M", "c" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-actions.sh media-compress %s" --block', desc = "Comprimir Vídeo Leve (Discord/WhatsApp H.264)" },
 
 	# --------------------------------------------------------------------------
 	# 💡 AJUDA E DIAGNÓSTICO
@@ -156,7 +200,7 @@ prepend_keymap = [
 	{ on = "R", run = "rename --empty=stem --cursor=start", desc = "Renomear (Limpa nome, mantém extensão)" },
 	# 'F2': Atalho universal padrão Windows/GUI (também mantém nome original)
 	{ on = "<F2>", run = "rename --cursor=before_ext", desc = "Renomear (F2 Universal - Mantém nome)" },
-	# 'P' ou 'c r': Pega o título no Clipboard (wl-paste) e renomeia DIRETO preservando a extensão original!
+	# 'c r' ou 'r p': Pega o título no Clipboard (wl-paste) e renomeia DIRETO preservando a extensão original!
 	{ on = [ "c", "r" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-rename-smart.sh paste %s" --confirm', desc = "Colar Título do Clipboard (Preserva Extensão)" },
 	{ on = [ "r", "p" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-rename-smart.sh paste %s" --confirm', desc = "Colar Título do Clipboard (Preserva Extensão)" },
 	# 'r i': Prompt interativo alternativo com suporte nativo a Ctrl+V e readline
@@ -165,7 +209,6 @@ prepend_keymap = [
 	# --------------------------------------------------------------------------
 	# 📁 CRIAÇÃO DE PASTAS & ARQUIVOS (Sem atrito de digitar barra '/')
 	# --------------------------------------------------------------------------
-	# 'k' ou 'M k': Cria pasta direta sem precisar colocar '/' no final!
 	{ on = [ "c", "k" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-mkdir.sh \"$PWD\"" --block', desc = "Criar Nova Pasta (Sem Barra)" },
 	{ on = [ "m", "k" ], run = 'shell "bash $HOME/dotfiles/scripts/yazi-mkdir.sh \"$PWD\"" --block', desc = "Criar Nova Pasta (Sem Barra)" },
 	{ on = "<C-n>",      run = 'shell "bash $HOME/dotfiles/scripts/yazi-mkdir.sh \"$PWD\"" --block', desc = "Criar Nova Pasta (Ctrl+N)" },
@@ -176,8 +219,6 @@ prepend_keymap = [
 	{ on = "u",     run = 'shell "bash $HOME/dotfiles/scripts/yazi-undo.sh" --confirm', desc = "Desfazer Última Renomeação (Undo)" },
 	{ on = "<C-z>", run = 'shell "bash $HOME/dotfiles/scripts/yazi-undo.sh" --confirm', desc = "Desfazer Última Renomeação (Ctrl+Z)" },
 ]
-
-
 
 # ==============================================================================
 # ⌨️ INPUT COMPONENT (Caixas de texto de renomear / criar arquivo)
@@ -199,4 +240,3 @@ prepend_keymap = [
 	{ on = "<C-Backspace>", run = "kill backward", desc = "Apagar palavra anterior" },
 	{ on = "<C-Delete>",    run = "kill forward",  desc = "Apagar palavra seguinte" },
 ]
-

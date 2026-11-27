@@ -378,8 +378,26 @@ window#waybar.empty #window {
 
 #custom-cava_mviz {
     color: @color12;
-    border-color: rgba(255, 255, 255, 0.08);
-    padding: 0 8px;
+    border: 1.5px solid @color12;
+    padding: 2px 10px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+#custom-cava_mviz.playing:hover {
+    background: @pill-bg-hover;
+    border-color: @color14;
+    box-shadow: 0 4px 18px rgba(198, 138, 238, 0.25);
+}
+
+#custom-cava_mviz.inactive {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    min-width: 0;
 }
 
 #window {

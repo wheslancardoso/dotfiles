@@ -23,6 +23,7 @@
 
 "modules-left": [
 	"group/media",
+	"custom/cava_mviz",
 	"custom/separator#blank",
 	"group/window_drawer",
 	],

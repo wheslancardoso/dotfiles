@@ -1,28 +1,40 @@
-[manager]
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+
+[mgr]
 ratio          = [ 1, 4, 3 ]
-sort_by        = "alphabetical"
+sort_by        = "natural"
 sort_sensitive = false
 sort_reverse   = false
 sort_dir_first = true
+sort_translit  = true
+linemode       = "size_and_mtime"
 show_hidden    = true
 show_symlink   = true
-linemode       = "size"
+scrolloff      = 5
+mouse_events   = [ "click", "scroll", "drag" ]
 
 [preview]
+wrap            = "no"
 tab_size        = 2
 max_width       = 1200
 max_height      = 1500
 cache_dir       = ""
+image_delay     = 20
 image_filter    = "triangle"
 image_quality   = 85
-sixel_fraction  = 15
 ueberzug_scale  = 1
 ueberzug_offset = [ 0, 0, 0, 0 ]
 
 [tasks]
-micro_workers = 16
-macro_workers = 32
-bizarre_retry = 5
+file_workers     = 5
+plugin_workers   = 8
+fetch_workers    = 8
+preload_workers  = 4
+process_workers  = 8
+bizarre_retry    = 5
+image_alloc      = 536870912
+image_bound      = [ 10000, 10000 ]
+suppress_preload = false
 
 
 [opener]
@@ -113,5 +125,7 @@ prepend_previewers = [
 	{ url = "*.md", run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"' },
 	# 🌐 Preview de HTML Renderizado via w3m
 	{ url = "*.{html,htm}", run = 'piper -- w3m -dump -T text/html -cols $w "$1"' },
+	# 📦 Preview de Arquivos Compactados (Árvore via ouch ou 7z)
+	{ url = "*.{zip,rar,7z,tar,tar.gz,tgz,tar.bz2,tbz2,tar.xz,txz,zst}", run = 'piper -- ouch list -t -y "$1" 2>/dev/null || 7z l "$1"' },
 ]
 
