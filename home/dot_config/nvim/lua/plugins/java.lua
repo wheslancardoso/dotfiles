@@ -31,6 +31,13 @@ return {
           },
           signatureHelp = { enabled = true },
           contentProvider = { preferred = "fernflower" },
+          format = {
+            enabled = true,
+            settings = {
+              url = vim.fn.stdpath("config") .. "/formatters/eclipse-sts-java.xml",
+              profile = "STS-Default",
+            },
+          },
           completion = {
             favoriteStaticMembers = {
               "org.hamcrest.MatcherAssert.assertThat",
@@ -103,13 +110,13 @@ return {
           -- Se for *Repository, define automaticamente como interface (Spring Data)
           local type_kw = classname:match("Repository$") and "interface" or "class"
           table.insert(lines, "public " .. type_kw .. " " .. classname .. " {")
-          table.insert(lines, "  ")
+          table.insert(lines, "\t")
           table.insert(lines, "}")
           table.insert(lines, "")
 
           vim.api.nvim_buf_set_lines(args.buf, 0, -1, false, lines)
           vim.schedule(function()
-            pcall(vim.api.nvim_win_set_cursor, 0, { cursor_line, 2 })
+            pcall(vim.api.nvim_win_set_cursor, 0, { cursor_line, 1 })
           end)
         end,
       })
@@ -118,6 +125,12 @@ return {
       vim.api.nvim_create_autocmd("FileType", {
         pattern = "java",
         callback = function(args)
+          -- Padroniza buffer Java com o perfil Eclipse/STS (tabs de largura 4)
+          vim.bo[args.buf].expandtab = false
+          vim.bo[args.buf].tabstop = 4
+          vim.bo[args.buf].shiftwidth = 4
+          vim.bo[args.buf].softtabstop = 4
+
           local map = function(mode, lhs, rhs, desc)
             vim.keymap.set(mode, lhs, rhs, { buffer = args.buf, desc = desc })
           end

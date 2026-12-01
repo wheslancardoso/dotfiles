@@ -18,7 +18,8 @@ vim.api.nvim_create_autocmd("InsertLeave", {
       col = #line
     end
 
-    local icon = (vim.g.power_preset == "heaven" or vim.g.power_ascended) and "✨" or "🔥"
+    local icon = (vim.g.power_preset == "aero") and "🫧"
+      or ((vim.g.power_preset == "heaven" or vim.g.power_ascended) and "✨" or "🔥")
     local ok, mark_id = pcall(vim.api.nvim_buf_set_extmark, buf, fire_ns, row, col, {
       virt_text = { { icon } },
       virt_text_pos = "overlay",

@@ -356,13 +356,12 @@ return {
       local last_level = 0
       local streak = 0
       local thresholds = { 10, 25, 50, 80, 120, 150, 180, 210, 250, 300 }
-      vim.g.power_preset = vim.g.power_preset or "fire"
+      vim.g.power_preset = vim.g.power_preset or "heaven"
       vim.g.power_ascended = false
 
       local function streak_to_level(s)
-        local max_lvl = (vim.g.power_preset == "fire") and 10 or 5
         local lvl = 0
-        for i = 1, max_lvl do
+        for i = 1, #thresholds do
           if s >= thresholds[i] then
             lvl = i
           end
@@ -456,12 +455,153 @@ return {
             },
             [5] = {
               scheme = "catppuccin-mocha",
+              fg = "#38bdf8",
+              bg = "#13293d",
+              editor_bg = "#0d1e2e",
+              flash_bg = "#1d496e",
+              label = "🌈 LEVEL 5: AURORA BOREALIS (120+)",
+              syntax = { keyword = "#38bdf8", func = "#00ffaa", str = "#a5fff6", type = "#c792ea" },
+            },
+            [6] = {
+              scheme = "catppuccin-mocha",
+              fg = "#a5f3fc",
+              bg = "#1a2d47",
+              editor_bg = "#122036",
+              flash_bg = "#2b4d78",
+              label = "✨ LEVEL 6: STARLIGHT (150+)",
+              syntax = { keyword = "#a5f3fc", func = "#f5c2e7", str = "#e0f2fe", type = "#7dd3fc" },
+            },
+            [7] = {
+              scheme = "catppuccin-mocha",
+              fg = "#f5c2e7",
+              bg = "#2d1d47",
+              editor_bg = "#201433",
+              flash_bg = "#4d2f78",
+              label = "🪽 LEVEL 7: SERAPHIM (180+)",
+              syntax = { keyword = "#f5c2e7", func = "#fff3b0", str = "#e0e7ff", type = "#00f5ff" },
+            },
+            [8] = {
+              scheme = "catppuccin-mocha",
+              fg = "#fde68a",
+              bg = "#2e2747",
+              editor_bg = "#211c33",
+              flash_bg = "#52467a",
+              label = "🌟 LEVEL 8: ASTRAL GOLD (210+)",
+              syntax = { keyword = "#fde68a", func = "#7dd3fc", str = "#fffbeb", type = "#f5c2e7" },
+            },
+            [9] = {
+              scheme = "catppuccin-mocha",
+              fg = "#fef08a",
+              bg = "#353052",
+              editor_bg = "#26223b",
+              flash_bg = "#5d548f",
+              label = "💫 LEVEL 9: RADIANT HALO (250+)",
+              syntax = { keyword = "#fef08a", func = "#00f5ff", str = "#ffffff", type = "#fbcfe8" },
+            },
+            [10] = {
+              scheme = "catppuccin-mocha",
               fg = "#fff3b0",
               bg = "#2b2a40",
               editor_bg = "#1e1d30",
               flash_bg = "#4c4a6e",
-              label = "👑 LEVEL 5: CELESTIAL (120+)",
+              label = "👑 LEVEL 10: CELESTIAL SUPREME (300+)",
               syntax = { keyword = "#fff3b0", func = "#00f5ff", str = "#b4befe", type = "#f5c2e7" },
+            },
+          },
+        },
+        aero = {
+          smear_color = "#38bdf8",
+          transparent = true,
+          levels = {
+            [1] = {
+              scheme = "tokyonight-night",
+              fg = "#38bdf8",
+              bg = "#0e2a42",
+              editor_bg = "#0a1e30",
+              flash_bg = "#164e78",
+              label = "🫧 LEVEL 1: VISTA GLASS (10+)",
+              syntax = { keyword = "#38bdf8", func = "#7dd3fc", str = "#a7f3d0", type = "#e0f7ff" },
+            },
+            [2] = {
+              scheme = "tokyonight-moon",
+              fg = "#00f5d4",
+              bg = "#0d303d",
+              editor_bg = "#09212b",
+              flash_bg = "#135466",
+              label = "💧 LEVEL 2: AQUA AERO (25+)",
+              syntax = { keyword = "#00f5d4", func = "#38bdf8", str = "#bbf7d0", type = "#bae6fd" },
+            },
+            [3] = {
+              scheme = "catppuccin-macchiato",
+              fg = "#0ea5e9",
+              bg = "#0f2e4a",
+              editor_bg = "#0a1f33",
+              flash_bg = "#17568a",
+              label = "🪟 LEVEL 3: SKY GLOSS (50+)",
+              syntax = { keyword = "#0ea5e9", func = "#2dd4bf", str = "#d9f99d", type = "#e0f2fe" },
+            },
+            [4] = {
+              scheme = "catppuccin-mocha",
+              fg = "#4ade80",
+              bg = "#0f3338",
+              editor_bg = "#0a2429",
+              flash_bg = "#195c5e",
+              label = "🌿 LEVEL 4: ECO EMERALD (80+)",
+              syntax = { keyword = "#4ade80", func = "#38bdf8", str = "#fef08a", type = "#5eead4" },
+            },
+            [5] = {
+              scheme = "catppuccin-mocha",
+              fg = "#bae6fd",
+              bg = "#13344f",
+              editor_bg = "#0c2236",
+              flash_bg = "#1f5a87",
+              label = "🔮 LEVEL 5: CRYSTAL ORB (120+)",
+              syntax = { keyword = "#bae6fd", func = "#00f5d4", str = "#e0f7ff", type = "#7dd3fc" },
+            },
+            [6] = {
+              scheme = "catppuccin-mocha",
+              fg = "#7dd3fc",
+              bg = "#143852",
+              editor_bg = "#0d2538",
+              flash_bg = "#22638f",
+              label = "💎 LEVEL 6: PRISM GLASS (150+)",
+              syntax = { keyword = "#7dd3fc", func = "#5eead4", str = "#fef08a", type = "#ffffff" },
+            },
+            [7] = {
+              scheme = "catppuccin-mocha",
+              fg = "#00d4ff",
+              bg = "#0e334d",
+              editor_bg = "#092236",
+              flash_bg = "#185c8a",
+              label = "🌊 LEVEL 7: OCEAN BREEZE (180+)",
+              syntax = { keyword = "#00d4ff", func = "#e0f7ff", str = "#a7f3d0", type = "#38bdf8" },
+            },
+            [8] = {
+              scheme = "catppuccin-mocha",
+              fg = "#2dd4bf",
+              bg = "#103847",
+              editor_bg = "#0a2630",
+              flash_bg = "#1a6178",
+              label = "🌈 LEVEL 8: AURORA VISTA (210+)",
+              syntax = { keyword = "#2dd4bf", func = "#38bdf8", str = "#d9f99d", type = "#e0f7ff" },
+            },
+            [9] = {
+              scheme = "catppuccin-mocha",
+              fg = "#e0f7ff",
+              bg = "#163d5c",
+              editor_bg = "#0f2940",
+              flash_bg = "#246699",
+              label = "✨ LEVEL 9: PURE AERO (250+)",
+              syntax = { keyword = "#e0f7ff", func = "#38bdf8", str = "#ffffff", type = "#00f5d4" },
+            },
+            [10] = {
+              scheme = "catppuccin-mocha",
+              fg = "#ffffff",
+              bg = "#184466",
+              editor_bg = "#0f2c45",
+              flash_bg = "#2874ab",
+              label = "🪟 LEVEL 10: WIN7 ULTIMATE GLASS (300+)",
+              syntax = { keyword = "#e0f7ff", func = "#00c8ff", str = "#a7f3d0", type = "#ffffff" },
             },
           },
         },
@@ -552,20 +692,24 @@ return {
               return
             end
 
-            local fg = lerp_hex("#fff3b0", "#00f5ff", alpha)
-            vim.api.nvim_set_hl(0, "NeoTreeWinSeparator", { fg = fg, bg = t.editor_bg })
+            local is_aero = (vim.g.power_preset == "aero")
+            local pulse_a = is_aero and "#e0f7ff" or "#fff3b0"
+            local pulse_b = is_aero and "#00c8ff" or "#00f5ff"
+            local fg = lerp_hex(pulse_a, pulse_b, alpha)
+            local chrome_bg = is_aero and "NONE" or t.editor_bg
+            vim.api.nvim_set_hl(0, "NeoTreeWinSeparator", { fg = fg, bg = chrome_bg })
             vim.api.nvim_set_hl(0, "WinSeparator", { fg = fg })
-            vim.api.nvim_set_hl(0, "FloatBorder", { fg = fg, bg = t.editor_bg })
-            vim.api.nvim_set_hl(0, "StatusLine", { fg = fg, bg = t.bg, bold = true })
+            vim.api.nvim_set_hl(0, "FloatBorder", { fg = fg, bg = chrome_bg })
+            vim.api.nvim_set_hl(0, "StatusLine", { fg = fg, bg = is_aero and "NONE" or t.bg, bold = true })
             vim.api.nvim_set_hl(0, "CursorLineNr", { fg = fg, bg = t.bg, bold = true })
             vim.api.nvim_set_hl(0, "SnacksIndentScope", { fg = fg })
 
-            -- ✨ Brilho estelar contínuo nas letras e sintaxe durante o nível final Celestial
+            -- ✨ Brilho estelar/cristalino contínuo nas letras e sintaxe durante o nível final
             local text_fg = lerp_hex("#cdd6f4", "#ffffff", alpha)
-            local fn_fg = lerp_hex("#00f5ff", "#f5c2e7", alpha)
-            local str_fg = lerp_hex("#b4befe", "#a6f7ff", alpha)
-            local type_fg = lerp_hex("#f5c2e7", "#fff3b0", alpha)
-            vim.api.nvim_set_hl(0, "Normal", { fg = text_fg, bg = t.editor_bg })
+            local fn_fg = lerp_hex(pulse_b, is_aero and "#00f5d4" or "#f5c2e7", alpha)
+            local str_fg = lerp_hex(is_aero and "#a7f3d0" or "#b4befe", "#a6f7ff", alpha)
+            local type_fg = lerp_hex(is_aero and "#38bdf8" or "#f5c2e7", pulse_a, alpha)
+            vim.api.nvim_set_hl(0, "Normal", { fg = text_fg, bg = chrome_bg })
             vim.api.nvim_set_hl(0, "Keyword", { fg = fg, bold = true })
             vim.api.nvim_set_hl(0, "@keyword", { fg = fg, bold = true })
             vim.api.nvim_set_hl(0, "Function", { fg = fn_fg, bold = true })
@@ -578,7 +722,8 @@ return {
         )
       end
 
-      local function paint_chrome(bg, fg, line_bg, visual_bg)
+      local function paint_chrome(bg, fg, line_bg, visual_bg, transparent)
+        local target_bg = transparent and "NONE" or bg
         for _, name in ipairs({
           "Normal",
           "NormalNC",
@@ -589,24 +734,24 @@ return {
           "NeoTreeNormalNC",
           "NeoTreeEndOfBuffer",
         }) do
-          vim.api.nvim_set_hl(0, name, { bg = bg })
+          vim.api.nvim_set_hl(0, name, { bg = target_bg })
         end
         for lvl = 0, 4 do
           vim.api.nvim_set_hl(0, "PowerModeCombo" .. lvl, { fg = fg, bg = line_bg, bold = true })
         end
-        vim.api.nvim_set_hl(0, "NeoTreeWinSeparator", { fg = fg, bg = bg })
+        vim.api.nvim_set_hl(0, "NeoTreeWinSeparator", { fg = fg, bg = target_bg })
         vim.api.nvim_set_hl(0, "CursorLine", { bg = line_bg })
-        vim.api.nvim_set_hl(0, "LineNr", { fg = fg, bg = bg })
+        vim.api.nvim_set_hl(0, "LineNr", { fg = fg, bg = target_bg })
         vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#ffffff", bg = line_bg, bold = true })
         vim.api.nvim_set_hl(0, "WinSeparator", { fg = fg })
-        vim.api.nvim_set_hl(0, "FloatBorder", { fg = fg, bg = bg })
-        vim.api.nvim_set_hl(0, "StatusLine", { fg = fg, bg = line_bg, bold = true })
+        vim.api.nvim_set_hl(0, "FloatBorder", { fg = fg, bg = target_bg })
+        vim.api.nvim_set_hl(0, "StatusLine", { fg = fg, bg = transparent and "NONE" or line_bg, bold = true })
         vim.api.nvim_set_hl(0, "Visual", { bg = visual_bg })
         vim.api.nvim_set_hl(0, "SnacksIndentScope", { fg = fg })
         vim.api.nvim_set_hl(0, "MatchParen", { bg = line_bg, fg = fg, bold = true, underline = true })
       end
 
-      local function animate_transition(from_bg, peak_bg, to_bg, fg, line_bg, on_done)
+      local function animate_transition(from_bg, peak_bg, to_bg, fg, line_bg, on_done, transparent)
         if anim_timer then
           anim_timer:stop()
         end
@@ -625,7 +770,7 @@ return {
                 bg = lerp_hex(peak_bg, to_bg, (step - 3) / (total - 3))
               end
               current_bg = bg
-              paint_chrome(bg, fg, line_bg, peak_bg)
+              paint_chrome(bg, fg, line_bg, peak_bg, transparent and step >= total)
               if step >= total then
                 anim_timer:stop()
                 if on_done then
@@ -645,9 +790,9 @@ return {
       local equalizer_hd = require("config.equalizer_hd")
       local current_fx_heaven = nil
       local shock_ns = vim.api.nvim_create_namespace("PowerModeShockwave")
-      vim.g.power_wall_mode = vim.g.power_wall_mode or "firewall"
+      vim.g.power_wall_mode = vim.g.power_wall_mode or "off"
 
-      local eq_fg = "#ff4000"
+      local eq_fg = (vim.g.power_preset == "heaven") and "#00f5ff" or "#ff4000"
       local eq_bg = "#1e1e2e"
 
       local function sync_kitty(fg, bg)
@@ -747,18 +892,20 @@ return {
       end
 
       local function apply_fx_mode(is_heaven)
-        if current_fx_heaven == is_heaven then
+        local is_aero = (vim.g.power_preset == "aero")
+        local fx_id = is_aero and "aero" or (is_heaven and "heaven" or "fire")
+        if current_fx_heaven == fx_id then
           return
         end
-        current_fx_heaven = is_heaven
+        current_fx_heaven = fx_id
         pcall(function()
           require("smear_cursor").setup({
-            cursor_color = is_heaven and "#00f5ff" or "#ff4000",
-            particle_gravity = is_heaven and 5 or -50,
+            cursor_color = is_aero and "#38bdf8" or (is_heaven and "#00f5ff" or "#ff4000"),
+            particle_gravity = is_aero and -15 or (is_heaven and 5 or -50),
           })
         end)
         pcall(function()
-          local target_mode = is_heaven and "stars" or "rightburst"
+          local target_mode = (is_heaven or is_aero) and "stars" or "rightburst"
           if pm_particles.get_mode() ~= target_mode then
             pm_particles.set_mode(target_mode)
           end
@@ -778,11 +925,11 @@ return {
           equalizer_hd.cool_down()
           fire_wall_hd.cool_down()
           guitar_hero.close()
-          eq_fg = "#ff4000"
+          local is_heaven_preset = (vim.g.power_preset == "heaven")
+          eq_fg = is_heaven_preset and "#00f5ff" or "#ff4000"
           eq_bg = "#1e1e2e"
           vim.g.power_ascended = false
           sync_kitty(nil, nil)
-          local is_heaven_preset = (vim.g.power_preset == "heaven")
           equalizer_hd.set_theme(is_heaven_preset, eq_bg, eq_fg, 0)
           fire_wall_hd.set_theme(is_heaven_preset, eq_bg, eq_fg, 0)
           guitar_hero.set_theme(is_heaven_preset, eq_bg, eq_fg, 0, 0)
@@ -797,15 +944,17 @@ return {
         local preset_name = vim.g.power_preset
         local t
         local phase_title = preset_name
-        local is_heaven_now = (preset_name == "heaven") or (preset_name == "fire" and level >= 6)
+        local is_aero = (preset_name == "aero")
+        local is_heaven_now = is_aero or (preset_name == "heaven") or (preset_name == "fire" and level >= 6)
+        local is_transparent = is_aero and true or false
         if preset_name == "fire" and level >= 6 then
           vim.g.power_ascended = true
           t = presets.heaven.levels[math.min(level - 5, 5)]
           phase_title = "fire → heaven"
         else
           vim.g.power_ascended = false
-          local active = presets[preset_name] or presets.fire
-          t = active.levels[math.min(level, 5)]
+          local active = presets[preset_name] or presets.heaven
+          t = active.levels[math.min(level, #active.levels)]
         end
 
         pcall(vim.cmd.colorscheme, t.scheme)
@@ -831,27 +980,33 @@ return {
           vim.notify(t.label, vim.log.levels.INFO, { title = "Power Mode (" .. phase_title .. ")" })
           level_up_shockwave(t.fg, t.flash_bg)
           animate_transition(from_bg, t.flash_bg, t.editor_bg, t.fg, t.bg, function()
-            local is_max = (preset_name == "fire" and level >= 10) or (preset_name == "heaven" and level >= 5)
-            start_celestial_pulse(t, is_max)
-          end)
+            start_celestial_pulse(t, level >= 10)
+          end, is_transparent)
         else
           current_bg = t.editor_bg
-          paint_chrome(t.editor_bg, t.fg, t.bg, t.flash_bg)
-          local is_max = (preset_name == "fire" and level >= 10) or (preset_name == "heaven" and level >= 5)
-          start_celestial_pulse(t, is_max)
+          paint_chrome(t.editor_bg, t.fg, t.bg, t.flash_bg, is_transparent)
+          start_celestial_pulse(t, level >= 10)
         end
       end
 
       local function set_preset(name)
+        local order = { "heaven", "aero", "fire" }
         if not name or name == "" then
-          name = (vim.g.power_preset == "fire") and "heaven" or "fire"
+          local cur = vim.g.power_preset
+          for i, p in ipairs(order) do
+            if p == cur then
+              name = order[(i % #order) + 1]
+              break
+            end
+          end
+          name = name or "heaven"
         end
         if not presets[name] then
-          vim.notify("Preset inválido: use 'fire' ou 'heaven'", vim.log.levels.WARN)
+          vim.notify("Preset inválido: use 'heaven', 'aero' ou 'fire'", vim.log.levels.WARN)
           return
         end
         vim.g.power_preset = name
-        local is_heaven_now = (name == "heaven") or (name == "fire" and last_level >= 6)
+        local is_heaven_now = (name == "heaven") or (name == "aero") or (name == "fire" and last_level >= 6)
         apply_fx_mode(is_heaven_now)
         equalizer_hd.set_theme(is_heaven_now, eq_bg, eq_fg, last_level)
         fire_wall_hd.set_theme(is_heaven_now, eq_bg, eq_fg, last_level)
@@ -860,8 +1015,13 @@ return {
           local cur = last_level
           last_level = 0
           apply_level(cur)
+        elseif name == "aero" then
+          -- Aplica transparência Aero Glass imediata mesmo no nível 0
+          paint_chrome("#0a1e30", "#38bdf8", "#0e2a42", "#164e78", true)
+        else
+          pcall(vim.cmd.colorscheme, "catppuccin-mocha")
         end
-        local icon = (name == "heaven") and "✨" or "🔥"
+        local icon = (name == "aero") and "🫧" or ((name == "heaven") and "✨" or "🔥")
         vim.notify(icon .. " Power Mode Preset: " .. name:upper(), vim.log.levels.INFO, { title = "Power Mode" })
       end
 
@@ -870,14 +1030,14 @@ return {
       end, {
         nargs = "?",
         complete = function()
-          return { "fire", "heaven" }
+          return { "heaven", "aero", "fire" }
         end,
-        desc = "Alterna preset do Power Mode (fire / heaven)",
+        desc = "Alterna preset do Power Mode (heaven / aero / fire)",
       })
 
       vim.keymap.set("n", "<leader>uP", function()
         set_preset()
-      end, { desc = "Toggle Power Mode Preset (Fire / Heaven)" })
+      end, { desc = "Toggle Power Mode Preset (Heaven / Aero / Fire)" })
 
       local function set_wall_mode(mode)
         local order = { "firewall", "equalizer", "guitarhero", "off" }
@@ -942,6 +1102,9 @@ return {
       vim.keymap.set("n", "<leader>uF", function()
         set_wall_mode()
       end, { desc = "Alternar Rodapé Power Mode (Firewall / Equalizer / Guitar Hero / Off)" })
+
+      -- Aplica o modo visual inicial (padrão: heaven)
+      apply_fx_mode(vim.g.power_preset == "heaven")
 
       -- Impede o neovim-power-mode de zerar o combo/fire_wall ao apertar <Esc>
       pcall(vim.api.nvim_clear_autocmds, { group = "PowerMode", event = "InsertLeave" })
