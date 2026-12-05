@@ -64,3 +64,14 @@ Este repositório (`~/dotfiles`) é a base unificada de infraestrutura, desktop 
 - **Python:** `python3 -m py_compile arquivo.py`
 - **Waybar:** JSONC válido; **Hyprland:** `hyprctl reload` + `hypr-keys conflicts`
 - **Git:** Conventional Commits em `pt-BR` (`feat(...)`, `fix(...)`, `perf(...)`, `refactor(...)`, `docs(...)`, `chore(...)`).
+
+---
+
+## 7. BLINDAGEM ANTI-PORNOGRAFIA & SUDO LOCKBOX
+- **SSOT & Script de Replicação:** [`scripts/aplicar_blindagem_linux.sh`](file:///home/lan/dotfiles/scripts/aplicar_blindagem_linux.sh) e [`docs/BLINDAGEM_ANTI_PORNOGRAFIA.md`](file:///home/lan/dotfiles/docs/BLINDAGEM_ANTI_PORNOGRAFIA.md).
+- **4 Camadas Ativas:**
+  1. **DNS:** CleanBrowsing Family + `DNSOverTLS=yes` em `/etc/systemd/resolved.conf.d/cleanbrowsing-family.conf` e conexões Ethernet/Wi-Fi do `NetworkManager`.
+  2. **`/etc/hosts`:** bloco gerenciado `BLINDAGEM_ANTI_PORNOGRAFIA_START`..`END` bloqueando domínios adultos e vetores de recaída (`0.0.0.0`).
+  3. **Navegadores:** `/etc/{brave,chromium,opt/chrome}/policies/managed/blindagem.json` (`DnsOverHttpsMode=off`, aba anônima/convidado desabilitados, `ForceGoogleSafeSearch=true`).
+  4. **Separação de `sudo`:** `/etc/sudoers.d/99-targetpw` usa `Defaults targetpw` (alterações administrativas/bloqueios exigem a senha Lockbox do `root`) enquanto `WORK_CMDS` (`pacman`, `systemctl`, `docker`, `mount`, `umount`, `journalctl`, `kill`, `pkill`, `ip`, `ss`, `lsblk`, `btrfs`) fica liberado para dev/atualizações do usuário comum.
+- **Diretriz para Agentes:** Nunca desabilite, remova ou crie bypass para a blindagem sem pedido explícito do usuário com a senha Lockbox. Nunca armazene senhas em texto claro no repositório. Em máquina nova, aplique com `sudo -E bash scripts/aplicar_blindagem_linux.sh`.
