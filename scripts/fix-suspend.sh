@@ -29,7 +29,7 @@ if [ -f /proc/acpi/wakeup ]; then
         recom="OK"
         color="$GREEN"
         if [ "$status" = "enabled" ]; then
-            if [[ "$dev" =~ GLAN|XHC|XHC0|GPP0|PEG0 ]]; then
+            if [[ "$dev" =~ ^(GLAN|XHC|XHC0|GPP0|GPP8|GP12|GP13|PEG0|PTXH|PT29)$ ]]; then
                 recom="⚠️ Fonte comum de wake espúrio!"
                 color="$RED"
             else
