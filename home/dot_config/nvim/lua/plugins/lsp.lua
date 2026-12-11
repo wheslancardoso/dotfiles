@@ -25,6 +25,9 @@ return {
         "docker-compose-language-service",
         "shfmt",
         "stylua",
+        "sql-formatter",
+        "xmlformatter",
+        "taplo",
       }
       local seen = {}
       local deduplicated = {}

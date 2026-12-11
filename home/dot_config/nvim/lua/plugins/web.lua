@@ -59,4 +59,11 @@ return {
       { "<leader>Fq", "<cmd>FlutterQuit<cr>", desc = "Encerrar Flutter App", ft = "dart" },
     },
   },
+
+  -- 🏷️ Auto-fechamento e renomeação de tags HTML/Angular/JSX/TSX
+  {
+    "windwp/nvim-ts-autotag",
+    event = "InsertEnter",
+    opts = {},
+  },
 }

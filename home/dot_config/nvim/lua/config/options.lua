@@ -3,6 +3,7 @@
 
 -- Formatação automática ao salvar
 vim.g.autoformat = true
+vim.g.lazyvim_prettier_needs_config = false
 
 -- Sincronização direta com clipboard do Wayland/X11 (wl-copy / xclip)
 vim.opt.clipboard = "unnamedplus"
