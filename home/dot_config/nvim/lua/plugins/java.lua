@@ -4,7 +4,9 @@ return {
     "mfussenegger/nvim-jdtls",
     opts = function(_, opts)
       -- ☕ JDTLS requer Java 21+ para rodar o processo do servidor
-      local java21_matches = vim.fn.glob("~/.local/share/mise/installs/java/21*/bin/java", false, true)
+      local home = os.getenv("HOME") or vim.fn.expand("~")
+      local mise_java_dir = home .. "/.local/share/mise/installs/java"
+      local java21_matches = vim.fn.glob(mise_java_dir .. "/21*/bin/java", false, true)
       local java21_bin = #java21_matches > 0 and java21_matches[#java21_matches] or ""
       if java21_bin ~= "" then
         opts.cmd = opts.cmd or { vim.fn.exepath("jdtls") }
@@ -12,15 +14,15 @@ return {
         table.insert(opts.cmd, java21_bin)
       end
 
-      -- Configuração de runtimes de compilação (permite projeto Java 17 no JDTLS)
-      local java17_home = vim.fn.expand("~/.local/share/mise/installs/java/openjdk-17.0.2")
-      local java21_home = vim.fn.expand("~/.local/share/mise/installs/java/21.0.2")
+      -- Configuração de runtimes de compilação (permite projeto Java 17/21 no JDTLS)
+      local java17_dirs = vim.fn.glob(mise_java_dir .. "/*17*", false, true)
+      local java21_dirs = vim.fn.glob(mise_java_dir .. "/21*", false, true)
       local runtimes = {}
-      if vim.fn.isdirectory(java17_home) == 1 then
-        table.insert(runtimes, { name = "JavaSE-17", path = java17_home })
+      if #java17_dirs > 0 and vim.fn.isdirectory(java17_dirs[1]) == 1 then
+        table.insert(runtimes, { name = "JavaSE-17", path = java17_dirs[1] })
       end
-      if vim.fn.isdirectory(java21_home) == 1 then
-        table.insert(runtimes, { name = "JavaSE-21", path = java21_home, default = true })
+      if #java21_dirs > 0 and vim.fn.isdirectory(java21_dirs[#java21_dirs]) == 1 then
+        table.insert(runtimes, { name = "JavaSE-21", path = java21_dirs[#java21_dirs], default = true })
       end
 
       -- Configurações adicionais para garantir que o Java JDTLS funcione com Lombok e JDK local
@@ -177,6 +179,120 @@ return {
           map("n", "<leader>jge", function() generate("source.generate.hashCodeEquals") end, "Gerar hashCode() & equals()")
 
           -- Maven / Spring Boot Runners
+          local function run_in_terminal(cmd_str, cwd)
+            local wrapped = table.concat({
+              cmd_str,
+              "rc=$?",
+              "echo ''",
+              "echo '────────────────────────────────────────'",
+              "echo \"🏁 Finalizado (código: $rc). Pressione ENTER para fechar...\"",
+              "read -r _",
+            }, "; ")
+            if Snacks and Snacks.terminal then
+              Snacks.terminal({ "bash", "-lc", wrapped }, { cwd = cwd, interactive = true })
+            else
+              vim.cmd("split | terminal bash -lc " .. vim.fn.shellescape(wrapped))
+            end
+          end
+
+          -- ▶️ Play Java Interativo (System.out.println + Scanner(System.in) estilo IntelliJ)
+          local function run_java_current_file()
+            if vim.bo[args.buf].modified then
+              vim.cmd("silent write")
+            end
+
+            local filepath = vim.fs.normalize(vim.api.nvim_buf_get_name(args.buf))
+            local filename = vim.fs.basename(filepath)
+            local classname = filename:match("^([%w_]+)%.java$")
+            if not classname then
+              vim.notify("❌ Abra um arquivo .java válido para executar.", vim.log.levels.ERROR)
+              return
+            end
+
+            local pkg = nil
+            for _, line in ipairs(vim.api.nvim_buf_get_lines(args.buf, 0, 50, false)) do
+              local m = line:match("^%s*package%s+([%w_.]+)%s*;")
+              if m then
+                pkg = m
+                break
+              end
+            end
+            local fqn = pkg and (pkg .. "." .. classname) or classname
+
+            local maven_root = vim.fs.root(args.buf, { "pom.xml", "mvnw" })
+            local gradle_root = vim.fs.root(args.buf, { "build.gradle", "build.gradle.kts", "gradlew" })
+
+            local cmd_str
+            local cwd
+
+            if maven_root then
+              cwd = maven_root
+              local mvn = vim.fn.filereadable(maven_root .. "/mvnw") == 1 and "./mvnw" or "mvn"
+              local is_test = filepath:match("/src/test/java/") ~= nil
+              local compile_goal = is_test and "test-compile" or "compile"
+              local cp_dirs = is_test and "target/test-classes:target/classes" or "target/classes"
+              local cp_file = "/tmp/nvim-mvn-cp-" .. vim.fn.sha256(maven_root):sub(1, 12) .. ".txt"
+              cmd_str = string.format(
+                "clear && echo '☕ [Maven] Compilando e executando: %s' && echo '────────────────────────────────────────' && "
+                  .. "cd %s && %s -q %s && "
+                  .. "( [ -f %s ] && [ %s -nt pom.xml ] || %s -q dependency:build-classpath -Dmdep.outputFile=%s ) && "
+                  .. "CP=%s:$(cat %s 2>/dev/null || true) && "
+                  .. "java -cp \"$CP\" %s",
+                fqn,
+                vim.fn.shellescape(maven_root),
+                mvn,
+                compile_goal,
+                vim.fn.shellescape(cp_file),
+                vim.fn.shellescape(cp_file),
+                mvn,
+                vim.fn.shellescape(cp_file),
+                cp_dirs,
+                vim.fn.shellescape(cp_file),
+                fqn
+              )
+            elseif gradle_root then
+              cwd = gradle_root
+              local gradle = vim.fn.filereadable(gradle_root .. "/gradlew") == 1 and "./gradlew" or "gradle"
+              cmd_str = string.format(
+                "clear && echo '☕ [Gradle] Compilando e executando: %s' && echo '────────────────────────────────────────' && "
+                  .. "cd %s && %s -q classes && java -cp build/classes/java/main %s",
+                fqn,
+                vim.fn.shellescape(gradle_root),
+                gradle,
+                fqn
+              )
+            else
+              local dirname = vim.fs.dirname(filepath)
+              local src_root = dirname
+              if pkg then
+                local pkg_rel = pkg:gsub("%.", "/")
+                local stripped = dirname:gsub("/" .. vim.pesc(pkg_rel) .. "$", "")
+                if stripped ~= dirname then
+                  src_root = stripped
+                end
+              end
+              cwd = src_root
+              local out_dir = "/tmp/nvim-java-out-" .. vim.fn.sha256(src_root):sub(1, 12)
+              cmd_str = string.format(
+                "clear && echo '☕ [Java] Compilando e executando: %s' && echo '────────────────────────────────────────' && "
+                  .. "mkdir -p %s && javac -encoding UTF-8 -d %s -sourcepath %s %s && java -cp %s %s",
+                fqn,
+                vim.fn.shellescape(out_dir),
+                vim.fn.shellescape(out_dir),
+                vim.fn.shellescape(src_root),
+                vim.fn.shellescape(filepath),
+                vim.fn.shellescape(out_dir),
+                fqn
+              )
+            end
+
+            run_in_terminal(cmd_str, cwd)
+          end
+
+          map("n", "<leader>jp", run_java_current_file, "Executar Classe Java (Play / Scanner)")
+          map("n", "<leader>jR", run_java_current_file, "Executar Classe Java (Play / Scanner)")
+          map("n", "<F5>", run_java_current_file, "Executar Classe Java (Play / Scanner)")
+
           local function run_maven(cmd_args)
             local root = vim.fs.root(0, { "pom.xml", "mvnw" }) or vim.fn.getcwd()
             local mvn = vim.fn.filereadable(root .. "/mvnw") == 1 and "./mvnw" or "mvn"
@@ -207,6 +323,29 @@ return {
           -- Testes Unitários
           map("n", "<leader>jtc", function() jdtls.test_class() end, "Rodar Testes da Classe")
           map("n", "<leader>jtm", function() jdtls.test_nearest_method() end, "Rodar Teste do Método")
+        end,
+      })
+
+      -- 🐞 DAP Java em Terminal Integrado (permite Scanner(System.in) no Debug <leader>dc)
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "LazyDone",
+        once = true,
+        callback = function()
+          local ok_dap, dap = pcall(require, "dap")
+          if ok_dap then
+            dap.listeners.on_config["java_integrated_terminal"] = function(config)
+              if config.type == "java" and not config.console then
+                config = vim.deepcopy(config)
+                config.console = "integratedTerminal"
+              end
+              return config
+            end
+          end
+
+          local ok_wk, wk = pcall(require, "which-key")
+          if ok_wk then
+            wk.add({ { "<leader>j", group = "Java", icon = "☕" } })
+          end
         end,
       })
     end,
